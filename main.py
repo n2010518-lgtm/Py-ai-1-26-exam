@@ -1,5 +1,5 @@
 def show_message():
-    print("Hello from feature")
+    print("Hello")
 
 
 def main():

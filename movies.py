@@ -35,3 +35,12 @@ def show_movies():
         print(f"Year: {movie['year']}")
         print(f"Genre: {movie['genre']}")
         print("-" * 30)
+
+def delete_movie(movie_id):
+    for movie in movies:
+        if movie["id"] == movie_id:
+            movies.remove(movie)
+            print("Movie deleted successfully!")
+            return
+
+    print("Error: Movie not found!")

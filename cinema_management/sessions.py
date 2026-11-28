@@ -33,3 +33,19 @@ def add_session(sessions, movies, halls):
     }
     sessions.append(session)
     print("Сеанс успешно добавлен!")
+
+
+def show_sessions(sessions, movies, halls):
+    if not sessions:
+        print("Список сеансов пуст.")
+        return
+
+    print("\n--- Расписание сеансов ---")
+    for s in sessions:
+        movie = next((m for m in movies if m.get("id") == s.get("movie_id")), None)
+        hall = next((h for h in halls if h.get("id") == s.get("hall_id")), None)
+
+        movie_name = movie.get("title") or movie.get("name") if movie else f"ID {s.get('movie_id')}"
+        hall_name = hall.get("name") or hall.get("number") if hall else f"ID {s.get('hall_id')}"
+
+        print(f"ID: {s['id']} | Фильм: {movie_name} | Зал: {hall_name} | Дата: {s['date']} | Время: {s['time']}")

@@ -1,44 +1,42 @@
-def add_hall(halls):
-    name = input("Введите название зала: ").strip()
-    if name == "":
-        print("Название не может быть пустым")
+def add_hall(halls): 
+    name = input("Введите название кинозала: ").strip()
+
+    if not name:
+        print("Название не может быть пустым.")
         return
 
-    rows_input = input("Введите количество рядов: ").strip()
-    seats_input = input("Введите количество мест в ряду: ").strip()
-
-    if not rows_input.isdigit() or not seats_input.isdigit():
-        print("Ряды и места должны быть числами")
+    try:
+        rows = int(input("Введите количество рядов: "))
+        seats = int(input("Введите количество мест в каждом ряду: "))
+    except ValueError:
+        print("Введите только числа!")
         return
 
-    rows = int(rows_input)
-    seats_per_row = int(seats_input)
-
-    if rows <= 0 or seats_per_row <= 0:
-        print("Ряды и места должны быть больше нуля")
+    if rows <= 0 or seats <= 0:
+        print("Числа должны быть больше нуля.")
         return
 
-    if len(halls) == 0:
-        new_id = 1
-    else:
-        new_id = halls[-1]["id"] + 1
+    hall_id = len(halls) + 1
 
-    new_hall = {
-        "id": new_id,
+    hall = {
+        "id": hall_id,
         "name": name,
         "rows": rows,
-        "seats_per_row": seats_per_row
+        "seats_per_row": seats
     }
-    halls.append(new_hall)
-    print("Зал добавлен!")
+
+    halls.append(hall)
+    print("Кинозал успешно добавлен!")
 
 
-def show_halls(halls):
-    if len(halls) == 0:
-        print("Залов пока нет")
+def show_halls(halls): 
+    if not halls:
+        print("Кинозалов пока нет.")
         return
 
-    print("Список кинозалов:")
-    for h in halls:
-        total = h["rows"] * h["seats_per_row"]
-        print(f"ID: {h['id']} | {h['name']} | Рядов: {h['rows']} | Мест в ряду: {h['seats_per_row']} | Всего мест: {total}")
+    for hall in halls:
+        print(f"ID: {hall['id']}")
+        print(f"Название: {hall['name']}")
+        print(f"Рядов: {hall['rows']}")
+        print(f"Мест в ряду: {hall['seats_per_row']}")
+        print("-" * 20)

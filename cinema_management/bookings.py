@@ -74,3 +74,11 @@ def add_booking(bookings, sessions, halls):
     }
     bookings.append(new_booking)
     print("Бронь успешно создана! ID брони:", new_id)
+def show_bookings(bookings, sessions):
+    if len(bookings) == 0:
+        print("Бронирований пока нет")
+        return
+
+    print("Список бронирований:")
+    for b in bookings:
+        print(f"ID: {b['id']} | Сеанс ID: {b['session_id']} | Клиент: {b['customer_name']} | Ряд: {b['row']} | Место: {b['seat']}")

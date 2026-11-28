@@ -23,3 +23,15 @@ def add_movie(movie_id, title, year, genre):
 
     movies.append(movie)
     print("Movie added successfully!")
+
+def show_movies():
+    if not movies:
+        print("No movies found!")
+        return
+
+    for movie in movies:
+        print(f"ID: {movie['id']}")
+        print(f"Title: {movie['title']}")
+        print(f"Year: {movie['year']}")
+        print(f"Genre: {movie['genre']}")
+        print("-" * 30)
